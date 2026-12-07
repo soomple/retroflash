@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Retro Flash Cam - the 2005 digital camera look for your photos</title>
+<meta name="description" content="Retro Flash Cam turns your photos into 2005 digicam shots: hard flash, grain, faded colors and the orange date stamp. Free, works offline, no account.">
+<style>
+:root{--bg:#101014;--card:#1c1c24;--card2:#242430;--acc:#ff9a1f;--text:#f2f2f5;--mut:#9a9aa8}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.55}
+a{color:var(--acc)}
+.wrap{max-width:980px;margin:0 auto;padding:0 20px}
+nav{padding:18px 0;display:flex;justify-content:space-between;align-items:center}
+.logo{font-weight:800;font-size:18px}.logo span{color:var(--acc)}
+nav a{color:var(--mut);text-decoration:none;font-size:14px;margin-left:18px}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:center;padding:30px 0 50px}
+h1{font-size:44px;line-height:1.1;font-weight:800}
+h1 em{color:var(--acc);font-style:normal}
+.lead{color:var(--mut);font-size:18px;margin:16px 0 24px}
+.btn{display:inline-block;background:var(--acc);color:#1a1100;font-weight:800;padding:14px 26px;border-radius:14px;text-decoration:none;font-size:16px}
+.btn.off{background:var(--card2);color:var(--mut);cursor:not-allowed}
+.note{font-size:13px;color:var(--mut);margin-top:10px}
+.phone{margin:0 auto;width:250px;background:#000;border-radius:34px;padding:10px;border:2px solid #2a2a34}
+.screen{background:var(--bg);border-radius:26px;padding:14px;height:470px;display:flex;flex-direction:column}
+.screen h4{font-size:14px;margin-bottom:8px}
+.photo{flex:1;border-radius:14px;position:relative;overflow:hidden;background:radial-gradient(circle at 50% 42%,#f6e9c8 0,#c9a46a 35%,#5b4631 70%,#1a1510 100%)}
+.photo:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(0,0,0,.05) 0 1px,transparent 1px 3px)}
+.photo .stamp{position:absolute;right:10px;bottom:8px;color:#ff8c1a;font-family:ui-monospace,monospace;font-weight:700;font-size:13px;text-shadow:0 0 4px #ff5a00;z-index:2}
+.photo .wm{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;color:rgba(255,255,255,.5);font-weight:800;font-size:19px;padding:0 10px;z-index:2}
+.chips{display:flex;gap:6px;margin:10px 0}
+.chip{background:var(--card);border-radius:14px;padding:5px 10px;font-size:11px}
+.chip.on{background:var(--acc);color:#1a1100;font-weight:700}
+.pb{background:var(--acc);color:#1a1100;text-align:center;font-weight:800;border-radius:10px;padding:10px;font-size:13px}
+section{padding:36px 0}
+h2{font-size:28px;margin-bottom:6px}
+.sub{color:var(--mut);margin-bottom:22px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.card{background:var(--card);border-radius:18px;padding:20px}
+.card b{display:block;margin-bottom:6px;font-size:17px}
+.card p{color:var(--mut);font-size:15px}
+.looks{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.look{border-radius:14px;padding:44px 8px 10px;text-align:center;font-weight:700;font-size:14px;position:relative;color:#fff;text-shadow:0 1px 3px #000}
+.look small{display:block;font-weight:400;font-size:11px;opacity:.85}
+.plans{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.plan{background:var(--card);border-radius:20px;padding:26px}
+.plan.pro{border:2px solid var(--acc)}
+.price{font-size:34px;font-weight:800;margin:6px 0}
+.price small{font-size:14px;color:var(--mut);font-weight:400}
+ul{list-style:none;margin-top:12px}li{padding:6px 0;color:var(--mut)}li:before{content:"\2713  ";color:var(--acc);font-weight:700}
+li.no:before{content:"\2013  ";color:#666}
+.steps{counter-reset:s;display:grid;gap:10px}
+.step{background:var(--card);border-radius:14px;padding:14px 16px 14px 54px;position:relative;color:var(--mut)}
+.step:before{counter-increment:s;content:counter(s);position:absolute;left:14px;top:12px;width:28px;height:28px;border-radius:50%;background:var(--acc);color:#1a1100;font-weight:800;display:flex;align-items:center;justify-content:center}
+.step b{color:var(--text)}
+footer{border-top:1px solid #23232c;margin-top:30px;padding:26px 0 40px;color:var(--mut);font-size:13px;text-align:center}
+@media(max-width:760px){.hero{grid-template-columns:1fr;padding-top:10px}h1{font-size:34px}.grid,.plans{grid-template-columns:1fr}.looks{grid-template-columns:repeat(2,1fr)}nav a{display:none}}
+</style></head><body>
+<div class="wrap">
+<nav><div class="logo">Retro Flash <span>Cam</span></div><div><a href="#looks">Looks</a><a href="#pricing">Pricing</a><a href="#pro">Go Pro</a></div></nav>
+
+<div class="hero">
+<div>
+<h1>Your photos, shot on a <em>2005 digital camera</em>.</h1>
+<p class="lead">Hard flash, grain, faded colors and the orange date stamp. One tap, free, and it all happens on your phone.</p>
+<a class="btn" href="3-RetroFlashCam-v1.3.apk" download="RetroFlashCam-v1.3.apk">Download APK (v1.3)</a>
+<p class="note">Android 5.0 and up. Android may ask you to allow installs from unknown sources: allow it for your browser or file manager, then open the file. Also coming soon on Uptodown.</p>
+</div>
+<div class="phone"><div class="screen">
+<h4>Retro Flash Cam</h4>
+<div class="photo"><div class="wm">RETRO FLASH CAM</div><div class="stamp">12 07 '26</div></div>
+<div class="chips"><span class="chip on">Flash</span><span class="chip">Night</span><span class="chip">Faded</span><span class="chip">Y2K</span></div>
+<div class="pb">Choose photo</div>
+</div></div>
+</div>
+
+<section id="looks">
+<h2>Five looks</h2><p class="sub">Each one rebuilds the feel of a cheap compact camera.</p>
+<div class="looks">
+<div class="look" style="background:linear-gradient(160deg,#e8c27a,#6b4a22)">Flash<small>Harsh and warm</small></div>
+<div class="look" style="background:linear-gradient(160deg,#5c8a5c,#0e1a0e)">Night<small>Green and grainy</small></div>
+<div class="look" style="background:linear-gradient(160deg,#d9c3a0,#8d7a5e)">Faded<small>Soft, washed out</small></div>
+<div class="look" style="background:linear-gradient(160deg,#d977c4,#4b2a7a)">Y2K<small>Pro. Vivid and pink</small></div>
+<div class="look" style="background:linear-gradient(160deg,#ffb347,#a8431a)">Sunburn<small>Pro. Hot and golden</small></div>
+</div></section>
+
+<section>
+<h2>Simple on purpose</h2><p class="sub">No account, no upload, no waiting.</p>
+<div class="grid">
+<div class="card"><b>Works offline</b><p>Every effect runs on your phone. Your photos are never sent anywhere.</p></div>
+<div class="card"><b>Date stamp</b><p>The orange digital date in the corner, on or off.</p></div>
+<div class="card"><b>Save and share</b><p>Saves to Pictures/RetroFlash and shares to any app.</p></div>
+</div></section>
+
+<section id="pricing">
+<h2>Free or Pro</h2><p class="sub">Start free. Upgrade only if you want clean, bigger photos.</p>
+<div class="plans">
+<div class="plan"><b>Free</b><div class="price">0 <small>USDT</small></div>
+<ul><li>3 looks: Flash, Night, Faded</li><li>Save and share</li><li>Up to 1280 px</li><li class="no">Watermark on saved photos</li></ul></div>
+<div class="plan pro"><b>Pro</b><div class="price">6.4 USDT <small>/ 7 days</small></div>
+<ul><li>No watermark</li><li>HD export up to 2000 px</li><li>2 extra looks: Y2K and Sunburn</li><li>Pay in crypto, no ID, no account</li></ul></div>
+</div></section>
+
+<section id="pro">
+<h2>How Pro payment works</h2><p class="sub">Paid in USDT on the BNB Smart Chain (BEP20). The app checks your payment on-chain.</p>
+<div class="steps">
+<div class="step"><b>Tap "Go Pro"</b> in the app and copy the payment address.</div>
+<div class="step"><b>Send 6.4 USDT</b> on the BNB Smart Chain (BEP20) network only. Other networks cannot be recovered.</div>
+<div class="step"><b>Paste the transaction hash</b> and tap Verify payment. Pro turns on for 7 days. Pay again any time to extend.</div>
+</div></section>
+
+<footer>Retro Flash Cam. Not affiliated with any camera brand. Photos are processed on your device.</footer>
+</div></body></html>
